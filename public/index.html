@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acortador de URLs</title>
+    <link rel="icon" type="image/png" href="imagenes/url.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 Acortador de URLs</h1>
+            <p>Acorta tus enlaces de forma rápida y segura</p>
+        </header>
+
+        <main>
+            <!-- Sección de autenticación -->
+            <!-- Sección de autenticación (versión minimalista) -->
+      <div id="auth-section" class="auth-section">
+        <!-- Botón flotante de login/registro -->
+         <div id="auth-button-container" class="auth-button-container">
+              <button id="auth-toggle-btn" class="btn btn-secondary auth-toggle-btn">
+            🔐 Iniciar sesión / Registrarse
+            </button>
+         </div>
+
+    <!-- Info del usuario logueado -->
+    <div id="user-info" class="user-info hidden">
+        <span id="user-name"></span>
+        <button id="logout-btn" class="btn btn-secondary">Cerrar sesión</button>
+    </div>
+
+    <!-- Modal de autenticación -->
+    <div id="auth-modal" class="auth-modal hidden">
+        <div class="auth-modal-content">
+            <button id="close-auth-modal" class="close-modal">&times;</button>
+            <h3>Iniciar sesión o registrarse</h3>
+            
+            <div class="auth-tabs">
+                <button id="show-login" class="auth-tab active">Iniciar Sesión</button>
+                <button id="show-register" class="auth-tab">Registrarse</button>
+            </div>
+
+            <!-- Formulario de Login -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="login-btn">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <!-- Formulario de Registro -->
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-group">
+                    <input type="text" id="register-name" placeholder="Nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="register-email" placeholder="Correo electrónico" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="register-password" placeholder="Contraseña (mínimo 6 caracteres)" minlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="register-btn">
+                    Registrarse
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>o</span>
+            </div>
+
+            <button type="button" id="google-login" class="btn btn-google">
+                <span>🔐 Continuar con Google</span>
+            </button>
+            </div>
+           </div>
+          </div>
+
+            <!-- Formulario principal -->
+            <section class="shortener-section">
+                <form id="shorten-form" class="shorten-form">
+                    <div class="form-group">
+                        <label for="original-url">URL a acortar:</label>
+                        <input 
+                            type="url" 
+                            id="original-url" 
+                            placeholder="https://ejemplo.com" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="custom-code">Código personalizado (opcional):</label>
+                        <input 
+                            type="text" 
+                            id="custom-code" 
+                            placeholder="micodigo"
+                            pattern="[a-zA-Z0-9_-]{1,50}"
+                            title="Solo letras, números, guiones y guiones bajos"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiration-days">Días hasta expiración (opcional):</label>
+                        <select id="expiration-days">
+                            <option value="">Sin expiración</option>
+                            <option value="1">1 día</option>
+                            <option value="7">7 días</option>
+                            <option value="30">30 días</option>
+                            <option value="90">90 días</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="shorten-btn">
+                        Acortar URL
+                    </button>
+                </form>
+
+                <!-- Resultado -->
+                <div id="result-section" class="result-section hidden">
+                    <h3>✅ URL acortada:</h3>
+                    <div class="result-container">
+                        <input type="text" id="short-url" readonly class="short-url-input">
+                        <button id="copy-btn" class="btn btn-copy">📋 Copiar</button>
+                    </div>
+                    <div id="qr-code" class="qr-code"></div>
+                </div>
+            </section>
+
+            <!-- Historial de enlaces -->
+            <section id="history-section" class="history-section hidden">
+                <h3>📊 Tus enlaces acortados</h3>
+                <div id="links-list" class="links-list"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Acortador de URLs. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="./js/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

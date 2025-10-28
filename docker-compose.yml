@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8
+    container_name: mysql_linkshortener
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: contraseña
+      MYSQL_DATABASE: link_shortener
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: .
+    container_name: backend_linkshortener
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: contraseña
+      DB_NAME: link_shortener
+      DB_PORT: 3306
+      environment:
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      GOOGLE_CALLBACK_URL: "http://localhost:3000/auth/google/callback"
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+
+volumes:
+  db_data:
